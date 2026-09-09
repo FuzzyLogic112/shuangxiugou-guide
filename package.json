@@ -1,0 +1,11 @@
+{
+  "name": "shuangxiugou-guide",
+  "version": "2.0.0",
+  "private": true,
+  "description": "双休购公开资料与消费决策工具",
+  "scripts": {
+    "test": "node scripts/validate-data.js"
+  },
+  "license": "MIT"
+}
+

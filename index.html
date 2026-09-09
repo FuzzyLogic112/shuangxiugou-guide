@@ -3,31 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="双休购·公开资料导航：按行业查找企业、品牌与代表产品，按证据等级了解作息信息，生成你的认购清单。"
-    />
-    <meta name="theme-color" content="#103c34" />
+    <meta name="description" content="双休购 2.0：查品牌背后主体、看作息证据完整度、对比同类产品并生成个人认购清单。" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://fuzzylogic112.github.io/shuangxiugou-guide/" />
-    <meta property="og:title" content="双休购·公开资料导航" />
-    <meta
-      property="og:description"
-      content="用消费选择支持更尊重休息权的企业。每条信息都标注证据等级与适用范围。"
-    />
+    <meta property="og:title" content="双休购 2.0｜把每次消费变成一次有依据的选择" />
+    <meta property="og:description" content="246 个企业与品牌，证据护照、主体穿透、双品牌对比、同类替代建议。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://fuzzylogic112.github.io/shuangxiugou-guide/" />
-    <title>双休购·公开资料导航</title>
+    <title>双休购 2.0｜公开资料与消费决策工具</title>
     <link rel="stylesheet" href="./styles.css" />
     <script src="./data.js" defer></script>
+    <script src="./insight.js" defer></script>
     <script src="./app.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "双休购·公开资料导航",
+        "name": "双休购 2.0",
         "url": "https://fuzzylogic112.github.io/shuangxiugou-guide/",
-        "description": "按行业查找企业、品牌与代表产品，并按证据层级了解公开作息信息。",
+        "description": "提供企业、品牌、产品关系与公开作息证据的可解释消费决策工具。",
         "inLanguage": "zh-CN",
         "isAccessibleForFree": true
       }
@@ -36,248 +31,185 @@
   <body>
     <a class="skip-link" href="#directory">跳到企业目录</a>
 
+    <div class="topbar">
+      <div class="shell topbar-inner">
+        <p>独立公益项目 · 无广告 · 无付费排名</p>
+        <div><a href="#method">核验方法</a><span></span><a id="topGithubLink" href="#" target="_blank" rel="noreferrer">开放数据</a></div>
+      </div>
+    </div>
+
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="双休购首页">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 48 48" role="img">
-            <path d="M13 10v8M35 10v8M9 17h30v22H9z" />
-            <path d="m17 28 5 5 10-12" />
-          </svg>
-        </span>
-        <span>
-          <strong>双休购</strong>
-          <small>公开资料导航</small>
-        </span>
-      </a>
-
-      <nav class="desktop-nav" aria-label="主导航">
-        <a href="#directory">选产品</a>
-        <a href="#method">看方法</a>
-        <a href="#sources">查来源</a>
-      </nav>
-
-      <button class="list-button" id="openList" type="button" aria-controls="supportDrawer">
-        我的认购清单
-        <span id="listCount" aria-label="0 项">0</span>
-      </button>
+      <div class="shell nav-shell">
+        <a class="brand" href="#top" aria-label="双休购首页">
+          <span class="brand-mark" aria-hidden="true">休</span>
+          <span><strong>双休购</strong><small>公开资料导航</small></span>
+        </a>
+        <nav class="desktop-nav" aria-label="主导航">
+          <a href="#top">首页</a>
+          <a href="#passport">证据护照</a>
+          <a href="#trace">主体穿透</a>
+          <a href="#compare">品牌对比</a>
+          <a href="#directory">企业目录</a>
+        </nav>
+        <button class="header-list" id="openList" type="button" aria-controls="supportDrawer">
+          认购清单 <span id="listCount" aria-label="0 项">0</span>
+        </button>
+      </div>
     </header>
 
     <main id="top">
       <section class="hero shell">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span>用钱包投一张更温和的票</p>
-          <h1>每次消费，<br />都可以表达对<span>好好休息</span>的支持。</h1>
-          <p class="hero-lead">
-            这是一份持续校对的企业—品牌—产品导航。我们不把网友汇总当成事实：先看证据层级和岗位范围，再决定是否购买。
-          </p>
-          <div class="hero-actions">
-            <a class="primary-action" href="#directory">开始选产品 <span>↓</span></a>
-            <button class="secondary-action" id="shareSite" type="button">分享倡议
-            </button>
-          </div>
-          <p class="update-line">
-            <span class="pulse-dot"></span>
-            资料截至 <time datetime="2026-09-09">2026.09.09</time>
-            · 独立公益导航 · 无广告返利
-          </p>
-        </div>
-
-        <aside class="hero-card" aria-label="数据概览">
-          <div class="week-card-head">
-            <div>
-              <span>本周选择</span>
-              <strong>先核验，再认购</strong>
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <p class="kicker">双休购 2.0</p>
+            <h1>买什么之前，<br />先看谁在<br /><span>好好休息。</span></h1>
+            <p class="hero-lead">不做情绪红黑榜。查品牌、穿透经营主体、读懂证据，再找到同类替代。</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#passport">立即查品牌</a>
+              <a class="button button-plain" href="#directory">浏览全部 246 条 <span>›</span></a>
             </div>
-            <span class="week-badge">W37</span>
           </div>
-          <div class="week-grid" aria-hidden="true">
-            <span class="workday">MON</span><span class="workday">TUE</span><span class="workday">WED</span>
-            <span class="workday">THU</span><span class="workday">FRI</span><span class="restday">SAT</span><span class="restday">SUN</span>
+          <div class="hero-visual" aria-label="数据库概览">
+            <div class="hero-number"><span>公开资料库</span><strong id="statCompanies">—</strong><small>企业 / 品牌记录</small></div>
+            <div class="hero-mini-grid">
+              <div><strong id="statCategories">—</strong><span>行业</span></div>
+              <div><strong id="statSources">—</strong><span>来源</span></div>
+              <div class="accent"><strong id="statSupport">—</strong><span>优先了解</span></div>
+            </div>
+            <p>资料截至 <time datetime="2026-09-09">2026.09.09</time></p>
           </div>
-          <div class="hero-stats">
-            <div><strong id="statCompanies">—</strong><span>企业/品牌</span></div>
-            <div><strong id="statCategories">—</strong><span>行业分类</span></div>
-            <div><strong id="statSources">—</strong><span>公开来源</span></div>
-          </div>
-          <p>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
-            信息按“公开确认 / 媒体报道 / 汇总候选 / 待核验 / 风险提示”分层
-          </p>
-        </aside>
+        </div>
       </section>
 
-      <section class="notice shell" aria-label="重要说明">
-        <span class="notice-icon" aria-hidden="true">i</span>
-        <div>
-          <strong>双休不等于全员周六日休息</strong>
-          <p>
-            总部、工厂、门店、销售、产研和外包供应商的作息可能完全不同。本站的“双休”是价值倡议与信息标签，不是对企业的法律定性。
-          </p>
-        </div>
-        <a href="#method">了解口径</a>
+      <section class="service-strip shell" aria-label="核心功能">
+        <a href="#passport"><span class="service-icon">01</span><div><strong>证据护照</strong><small>四维评分，不藏算法</small></div><b>›</b></a>
+        <a href="#trace"><span class="service-icon">02</span><div><strong>主体穿透</strong><small>产品到品牌再到公司</small></div><b>›</b></a>
+        <a href="#compare"><span class="service-icon">03</span><div><strong>品牌对比</strong><small>同一把尺看两家公司</small></div><b>›</b></a>
+        <a href="#directory"><span class="service-icon">04</span><div><strong>同类替代</strong><small>风险项也给下一步</small></div><b>›</b></a>
       </section>
 
-      <section class="directory shell" id="directory">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span></span>企业 · 品牌 · 产品</p>
-            <h2>先找到你真的会买的东西</h2>
+      <section class="spotlight section shell">
+        <div class="section-title">
+          <div><p>编辑推荐</p><h2>先从证据更完整的品牌看起</h2></div>
+          <a href="#directory">查看全部 <span>›</span></a>
+        </div>
+        <div class="spotlight-grid" id="spotlightGrid"></div>
+      </section>
+
+      <section class="lab-section section" id="passport">
+        <div class="shell">
+          <div class="section-title">
+            <div><p>核心技术 01</p><h2>证据护照</h2><span>评分的是公开证据完整度，不是企业好坏。</span></div>
           </div>
-          <p>默认优先显示证据更充分的条目，点开卡片可查看适用岗位、资料摘要和原始来源。</p>
+          <div class="passport-layout">
+            <div class="passport-control">
+              <label for="passportSelect">选择一个品牌</label>
+              <select id="passportSelect" aria-label="选择要生成证据护照的品牌"></select>
+              <p>规则引擎从证据等级、资料新鲜度、适用范围和来源数量四个维度计算，任何人都能复算。</p>
+              <button class="text-link" id="passportDetail" type="button">查看该品牌全部原始证据 ›</button>
+            </div>
+            <div class="passport-card" id="passportResult" aria-live="polite"></div>
+          </div>
+          <div class="freshness-bar" id="freshnessPanel"></div>
+        </div>
+      </section>
+
+      <section class="trace-section section shell" id="trace">
+        <div class="section-title">
+          <div><p>核心技术 02</p><h2>品牌背后，到底是谁？</h2><span>把“产品—品牌—经营主体—岗位范围—证据”放在一条链上。</span></div>
+        </div>
+        <div class="trace-shell">
+          <div class="trace-search">
+            <label for="traceInput">输入品牌或产品</label>
+            <div><input id="traceInput" list="brandOptions" placeholder="例如：东方树叶、美的、无人机" autocomplete="off" /><button id="traceRun" type="button">开始穿透</button></div>
+            <datalist id="brandOptions"></datalist>
+            <p id="traceHint">支持品牌名、公司名和代表产品关键词。</p>
+          </div>
+          <div class="trace-result" id="traceResult" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="compare-section section" id="compare">
+        <div class="shell">
+          <div class="section-title">
+            <div><p>核心技术 03</p><h2>同类品牌，放在一起看</h2><span>不替你下结论，只把差异和缺口摆在桌面上。</span></div>
+          </div>
+          <div class="compare-controls">
+            <label>品牌 A<select id="compareA" aria-label="选择对比品牌 A"></select></label>
+            <button id="swapCompare" type="button" aria-label="交换两个品牌">⇄</button>
+            <label>品牌 B<select id="compareB" aria-label="选择对比品牌 B"></select></label>
+          </div>
+          <div class="compare-result" id="compareResult" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="directory section shell" id="directory">
+        <div class="section-title directory-title">
+          <div><p>全部资料</p><h2>企业与产品目录</h2><span>默认显示 A / B / C；待核验和风险项需要主动切换。</span></div>
+          <button id="downloadData" class="text-button" type="button">下载开放数据 JSON</button>
         </div>
 
-        <div class="toolbar" id="filters">
+        <div class="toolbar">
           <label class="search-box">
             <span class="visually-hidden">搜索企业或产品</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
-            <input id="searchInput" type="search" placeholder="搜索品牌、企业、产品…" autocomplete="off" />
-            <kbd>/</kbd>
+            <input id="searchInput" type="search" placeholder="搜索品牌、企业、产品" autocomplete="off" />
           </label>
-
-          <label class="select-box">
-            <span>行业</span>
-            <select id="categoryFilter" aria-label="按行业筛选">
-              <option value="all">全部行业</option>
-            </select>
-          </label>
-
-          <label class="select-box">
-            <span>证据</span>
-            <select id="statusFilter" aria-label="按证据层级筛选">
-              <option value="support">可优先了解</option>
-              <option value="verified">公开确认 A</option>
-              <option value="reported">媒体报道 B</option>
-              <option value="candidate">汇总候选 C</option>
-              <option value="pending">产品待核验</option>
-              <option value="caution">风险提示</option>
-              <option value="all">全部记录</option>
-            </select>
-          </label>
+          <label class="select-box"><span>行业</span><select id="categoryFilter" aria-label="按行业筛选"><option value="all">全部行业</option></select></label>
+          <label class="select-box"><span>证据</span><select id="statusFilter" aria-label="按证据层级筛选"><option value="support">可优先了解</option><option value="verified">公开确认 A</option><option value="reported">媒体报道 B</option><option value="candidate">汇总候选 C</option><option value="pending">产品待核验</option><option value="caution">风险提示</option><option value="all">全部记录</option></select></label>
         </div>
-
         <div class="quick-filters" id="quickFilters" aria-label="快速行业筛选"></div>
-
-        <div class="results-line" aria-live="polite">
-          <p><strong id="resultCount">0</strong> 条匹配记录</p>
-          <label>
-            <span>排序</span>
-            <select id="sortSelect" aria-label="结果排序">
-              <option value="evidence">证据优先</option>
-              <option value="category">行业分类</option>
-              <option value="name">名称 A-Z</option>
-            </select>
-          </label>
-        </div>
-
+        <div class="results-line" aria-live="polite"><p><strong id="resultCount">0</strong> 条匹配记录</p><label><span>排序</span><select id="sortSelect" aria-label="结果排序"><option value="evidence">证据优先</option><option value="score">完整度优先</option><option value="category">行业分类</option><option value="name">名称 A-Z</option></select></label></div>
         <div class="card-grid" id="cardGrid"></div>
-        <div class="empty-state" id="emptyState" hidden>
-          <span>⌕</span>
-          <h3>没有匹配项</h3>
-          <p>试试更短的关键词，或清除行业与证据筛选。</p>
-          <button id="resetFilters" type="button">清除筛选</button>
-        </div>
-
-        <button class="load-more" id="loadMore" type="button">再看 24 家
-        </button>
+        <div class="empty-state" id="emptyState" hidden><strong>没有匹配项</strong><p>试试产品名、公司名或更短的关键词。</p><button id="resetFilters" type="button">清除筛选</button></div>
+        <button class="load-more" id="loadMore" type="button">继续加载</button>
       </section>
 
-      <section class="method-section" id="method">
+      <section class="method-section section" id="method">
         <div class="shell">
-          <div class="section-heading light-heading">
-            <div>
-              <p class="eyebrow"><span></span>不做简单的红黑榜</p>
-              <h2>一条信息，先过三道问题</h2>
-            </div>
-            <p>证据是动态的。同一家公司不同城市、子公司和岗位可能完全不同，所以我们把“不确定”也展示出来。</p>
-          </div>
-
+          <div class="section-title light"><div><p>方法公开</p><h2>把不确定，也诚实地展示出来</h2><span>同一家公司不同城市、子公司、门店和岗位可能完全不同。</span></div></div>
           <div class="method-grid">
-            <article><span>01</span><h3>谁在休？</h3><p>区分总部职能、门店、生产线、销售、项目组和供应商，不把局部经验推广到全员。</p></article>
-            <article><span>02</span><h3>休得怎样？</h3><p>区分周休两日、固定周末、排班休两日、调休和“纸面双休”，同时看工作日时长。</p></article>
-            <article><span>03</span><h3>谁证明？</h3><p>企业公开文件优先，其次是多家媒体、招聘信息与员工反馈。单一爆料只作待核验线索。</p></article>
+            <article><span>A</span><h3>公开确认</h3><p>企业回应或可查文件。只覆盖资料明确写到的主体、岗位和时间。</p></article>
+            <article><span>B</span><h3>媒体报道</h3><p>有可靠公开报道，但实施范围或持续性还不完整。</p></article>
+            <article><span>C</span><h3>汇总候选</h3><p>公开清单、招聘口径或员工样本。适合做核验起点。</p></article>
+            <article><span>?</span><h3>待核验 / 风险</h3><p>只确认产品关系，或存在单休、大小周、倒班等相反线索。</p></article>
           </div>
-
-          <div class="evidence-legend">
-            <div class="legend-title"><span>证据标尺</span><strong>从可核验到待核验</strong></div>
-            <div class="legend-scale">
-              <div><b class="dot verified"></b><strong>A 公开确认</strong><span>企业确认或可查文件</span></div>
-              <div><b class="dot reported"></b><strong>B 媒体报道</strong><span>主流媒体报道，范围仍需核对</span></div>
-              <div><b class="dot candidate"></b><strong>C 汇总候选</strong><span>公开清单/员工样本，购买前复核</span></div>
-              <div><b class="dot pending"></b><strong>待核验</strong><span>只确认产品关系，作息未证实</span></div>
-              <div><b class="dot caution"></b><strong>风险提示</strong><span>有高强度/单休/排班等汇总线索</span></div>
-            </div>
-          </div>
-
-          <div class="legal-note">
-            <strong>法律基线≠本站倡议</strong>
-            <p>
-              目前官方问答所述标准工时为每日 8 小时、每周 40 小时；《劳动法》第三十八条规定每周至少休息一日。“每周两天可预期休息”是本站希望鼓励的更高标准。
-            </p>
-            <a href="https://rst.fujian.gov.cn/wz/cjwt/ldgx/xxxj/202311/t20231113_6295199.htm" target="_blank" rel="noreferrer">查看福建省人社厅口径 ↗</a>
-          </div>
+          <div class="method-note"><strong>评分边界</strong><p>“证据完整度”仅回答这条资料有多可追溯、多新、范围写得多清楚。它不代表劳动条件总分，也不是购买或法律建议。</p><a href="./RESEARCH.md" target="_blank">阅读完整研究档案 ›</a></div>
         </div>
       </section>
 
-      <section class="source-section shell" id="sources">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span></span>可追溯资料库</p>
-            <h2>结论可以更正，来源必须保留</h2>
-          </div>
-          <p>本站综合话题报道、企业回应、开源数据、产品背后主体目录与社区汇总。每张卡片都会指向其使用的来源。</p>
-        </div>
+      <section class="source-section section shell" id="sources">
+        <div class="section-title"><div><p>资料来源</p><h2>每个结论都能回到原文</h2><span>结论可以更正，来源必须保留。</span></div></div>
         <div class="source-grid" id="sourceGrid"></div>
       </section>
 
-      <section class="cta shell">
-        <div>
-          <p class="eyebrow"><span></span>把倡议变成可执行的选择</p>
-          <h2>下次买东西前，多问一句“它背后的人休息得怎样？”</h2>
-        </div>
-        <button id="ctaOpenList" type="button">打开我的认购清单 <span>↗</span></button>
+      <section class="open-data shell">
+        <div><p>开放协作</p><h2>这不是一份封闭名单。</h2><span>下载数据、检查算法、提交反证，让标签跟着事实更新。</span></div>
+        <div><button id="downloadDataBottom" type="button">下载 JSON</button><a id="issueLink" href="#" target="_blank" rel="noreferrer">提交更正</a></div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="shell footer-grid">
-        <div>
-          <a class="brand footer-brand" href="#top">
-            <span class="brand-mark" aria-hidden="true">休</span>
-            <span><strong>双休购</strong><small>公开资料导航</small></span>
-          </a>
-          <p>独立、非官方、无广告返利的公益信息项目。</p>
-        </div>
-        <div><strong>快速导航</strong><a href="#directory">企业目录</a><a href="#method">证据方法</a><a href="#sources">资料来源</a></div>
-        <div><strong>共建</strong><a id="githubLink" href="#" target="_blank" rel="noreferrer">GitHub 仓库</a><a id="issueLink" href="#" target="_blank" rel="noreferrer">提交更正</a></div>
-      </div>
-      <div class="shell footer-bottom">
-        <p>本站不构成对任何企业的最终评价、法律结论、投资或购买建议。购买前请核对企业当期信息。</p>
-        <p>Last researched 2026-09-09</p>
+        <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">休</span><span><strong>双休购</strong><small>公开资料导航</small></span></a>
+        <p>独立、非官方、无广告返利。本站不构成企业最终评价、法律结论、投资或购买建议。</p>
+        <div><a href="#method">方法</a><a href="#sources">来源</a><a id="githubLink" href="#" target="_blank" rel="noreferrer">GitHub</a></div>
       </div>
     </footer>
 
     <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
     <aside class="support-drawer" id="supportDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
-      <div class="drawer-head">
-        <div><span>本地保存</span><h2 id="drawerTitle">我的认购清单</h2></div>
-        <button id="closeList" type="button" aria-label="关闭清单">×</button>
-      </div>
-      <p class="drawer-intro">清单只保存在你的浏览器中。我们不传输、不跟踪，也不从购买中分成。</p>
+      <div class="drawer-head"><div><small>仅保存在当前浏览器</small><h2 id="drawerTitle">我的认购清单</h2></div><button id="closeList" type="button" aria-label="关闭清单">×</button></div>
+      <p class="drawer-intro">这里不是购物车。它是一张购买前复核清单，不上传、不跟踪，也不从购买中分成。</p>
       <div class="drawer-items" id="drawerItems"></div>
-      <div class="drawer-empty" id="drawerEmpty">
-        <span>✓</span><strong>清单还是空的</strong><p>从企业卡片中加入你想优先了解的产品。</p>
-      </div>
-      <div class="drawer-actions">
-        <button id="copyList" type="button">复制清单</button>
-        <button id="exportList" type="button">导出 CSV</button>
-      </div>
+      <div class="drawer-empty" id="drawerEmpty"><strong>清单还是空的</strong><p>把想优先了解的 A / B / C 条目加入这里。</p></div>
+      <div class="drawer-actions"><button id="copyList" type="button">复制清单</button><button id="exportList" type="button">导出 CSV</button></div>
     </aside>
 
     <dialog class="detail-dialog" id="detailDialog">
       <button class="dialog-close" id="closeDialog" type="button" aria-label="关闭详情">×</button>
       <div id="dialogContent"></div>
     </dialog>
-
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>
