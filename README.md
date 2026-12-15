@@ -77,4 +77,8 @@ python -m http.server 4173
 
 ## 许可
 
-站点代码使用 [MIT License](./LICENSE)。第三方文章、商标、公司名称和产品名称仍归各自权利人所有；仓库只保存必要的事实性索引与短摘要，不重新分发原文素材。
+站点代码使用 [MIT License](./LICENSE)，包括页面、筛选与证据评分逻辑（`insight.js` 的算法实现）和数据校验脚本。
+
+编辑数据在 FuzzyLogic112 享有权利的范围内采用 [知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)：`data.js` 中记录与来源条目的选取和编排、证据分级、行业分类、本项目原创的短摘要与说明，以及由本站导出的 JSON/CSV 中对应的编辑数据。`data.js` 内的合并与去重逻辑仍属代码。复用时请署名「双休购 shuangxiugou-guide by FuzzyLogic112」，链接回 https://github.com/FuzzyLogic112/shuangxiugou-guide ，注明是否做过修改，并保留 CC BY 4.0 的许可链接。
+
+第三方文章与报道（包括其标题与原文）、商标、公司名称、产品名称、链接目标内容仍归各自权利人所有，不在本仓授权范围内；底层事实与 URL 本身可能不受著作权保护，上述许可只覆盖 FuzzyLogic112 实际享有的权利。`assets/` 下的图片未包含在数据授权中。仓库只保存必要的事实性索引与短摘要，不重新分发原文素材。
