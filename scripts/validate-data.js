@@ -46,6 +46,20 @@ data.records.forEach((record) => {
   });
 });
 
+// Reordering the data or upgrading a brand's evidence must not lose saved entries.
+const eligible = data.records.filter((r) => ["verified", "reported", "candidate"].includes(r.status));
+const ineligible = data.records.filter((r) => ["pending", "caution"].includes(r.status));
+const oldIds = eligible.map((r) => "candidate-999-" + r.name);
+const restored = insight.restoreSavedIds([
+  ...oldIds, ...data.records.map((r) => r.id),
+  ...ineligible.map((r) => "verified-001-" + r.name),
+  null, 42, "candidate-000-已移除的测试条目",
+]);
+assert(restored.size === eligible.length, "清单含有重复、已移除或不可加入的条目");
+assert(Array.from(restored).every((id, i) => id === eligible[i].id), "清单恢复顺序错误");
+assert(insight.restoreSavedIds(oldIds).size === eligible.length, "清单中重新编号的条目丢失");
+assert(insight.restoreSavedIds(null).size === 0, "无效清单应为空");
+
 if (errors.length) {
   console.error(`数据校验失败（${errors.length} 项）：`);
   errors.forEach((error) => console.error(`- ${error}`));
