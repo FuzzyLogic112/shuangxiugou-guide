@@ -114,9 +114,27 @@
     }) || null;
   }
 
+  function canSave(record) {
+    return !!record && ["verified", "reported", "candidate"].includes(record.status);
+  }
+
+  function restoreSavedIds(stored) {
+    const saved = new Set();
+    if (!Array.isArray(stored)) return saved;
+    // IDs include the evidence tier and row number. Both can change between snapshots.
+    const byName = new Map(data.records.map(function (record) { return [record.name, record]; }));
+    stored.forEach(function (id) {
+      if (typeof id !== "string") return;
+      const match = /^(?:verified|reported|candidate)-\d{3,}-(.+)$/.exec(id);
+      const record = match && byName.get(match[1]);
+      if (canSave(record)) saved.add(record.id);
+    });
+    return saved;
+  }
+
   function alternatives(record, limit) {
     return data.records.filter(function (candidate) {
-      return candidate.id !== record.id && candidate.category === record.category && ["verified", "reported", "candidate"].includes(candidate.status);
+      return candidate.id !== record.id && candidate.category === record.category && canSave(candidate);
     }).map(function (candidate) {
       return { record: candidate, audit: audit(candidate) };
     }).sort(function (a, b) {
@@ -143,6 +161,8 @@
 
   window.SXGOInsight = {
     audit: audit,
+    canSave: canSave,
+    restoreSavedIds: restoreSavedIds,
     alternatives: alternatives,
     find: find,
     monogram: monogram,

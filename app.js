@@ -42,7 +42,7 @@
   function loadSaved() {
     try {
       const stored = JSON.parse(localStorage.getItem("sxgo-support-list") || "[]");
-      return new Set(Array.isArray(stored) ? stored.filter(function (id) { return records.some(function (record) { return record.id === id; }); }) : []);
+      return insight.restoreSavedIds(stored);
     } catch (error) { return new Set(); }
   }
 
@@ -57,7 +57,7 @@
     elements.statCompanies.textContent = records.length;
     elements.statCategories.textContent = new Set(records.map(function (record) { return record.category; })).size;
     elements.statSources.textContent = data.sources.length;
-    elements.statSupport.textContent = records.filter(function (record) { return ["verified", "reported", "candidate"].includes(record.status); }).length;
+    elements.statSupport.textContent = records.filter(insight.canSave).length;
   }
 
   function sortedRecords() {
@@ -166,7 +166,7 @@
     const result = records.filter(function (record) {
       const categoryMatch = state.category === "all" || record.category === state.category;
       let statusMatch = state.status === "all" || record.status === state.status;
-      if (state.status === "support") statusMatch = ["verified", "reported", "candidate"].includes(record.status);
+      if (state.status === "support") statusMatch = insight.canSave(record);
       const haystack = insight.normalize([record.name, record.company, record.category, record.products, record.scope, record.note].join(" "));
       return categoryMatch && statusMatch && (!query || haystack.includes(query));
     });
@@ -189,7 +189,7 @@
   function cardMarkup(record) {
     const audit = insight.audit(record);
     const saved = state.saved.has(record.id);
-    const disabled = ["pending", "caution"].includes(record.status);
+    const disabled = !insight.canSave(record);
     return '<article class="company-card"><div class="product-visual ' + record.status + '"><span class="status-tag ' + record.status + '">' + escapeHtml(statusLabel(record)) + '</span><span class="score-chip"><strong>' + audit.total + '</strong> / 100</span><span class="product-monogram" aria-hidden="true">' + escapeHtml(insight.monogram(record)) + '</span></div><div class="card-body"><p class="card-category">' + escapeHtml(record.category) + '</p><h3 class="card-title">' + escapeHtml(record.name) + '</h3><p class="card-company">' + escapeHtml(record.company) + '</p><p class="card-products">' + escapeHtml(record.products) + '</p><div class="card-actions"><button class="detail-button" type="button" data-detail="' + escapeHtml(record.id) + '">看证据</button><button class="support-button' + (saved ? " saved" : "") + '" type="button" data-save="' + escapeHtml(record.id) + '"' + (disabled ? " disabled" : "") + ">" + escapeHtml(supportLabel(record, saved)) + "</button></div></div></article>";
   }
 
@@ -243,7 +243,7 @@
     const audit = insight.audit(record);
     const official = safeUrl(record.official);
     const channelUrl = official || "https://www.bing.com/search?q=" + encodeURIComponent(record.name + " 官方网站 官方旗舰店");
-    const canSave = !["pending", "caution"].includes(record.status);
+    const canSave = insight.canSave(record);
     elements.dialogContent.innerHTML = '<div class="dialog-body"><span class="status-tag ' + record.status + '">' + escapeHtml(statusLabel(record)) + '</span><h2>' + escapeHtml(record.name) + '</h2><p class="dialog-company">' + escapeHtml(record.company + " · " + record.category) + '</p><div class="dialog-products"><span>代表产品 / 服务</span><strong>' + escapeHtml(record.products) + '</strong></div><div class="detail-block passport-inline"><strong>' + audit.total + '</strong><div><h3>证据完整度 / 100</h3><p>' + escapeHtml(audit.verdict.title + " · " + audit.freshness + " · " + audit.sources.length + " 个来源") + '</p></div></div><div class="detail-block"><h3>适用范围与核验提醒</h3><p>' + escapeHtml(record.scope) + '</p></div>' +
       (record.note ? '<div class="detail-block"><h3>资料摘要</h3><p>' + escapeHtml(record.note) + '</p></div>' : "") +
       '<div class="detail-block"><h3>本条引用来源</h3><div class="source-links">' + sourceLinks(record) + '</div></div><div class="dialog-alternatives"><strong>同类替代建议</strong>' + renderAlternatives(record, "detail") + '</div><div class="dialog-actions"><a href="' + escapeHtml(channelUrl) + '" target="_blank" rel="noreferrer">' + (official ? "访问官方网站" : "查找官方渠道") + '</a>' +
@@ -256,7 +256,7 @@
 
   function toggleSaved(id) {
     const record = recordFor(id);
-    if (!record || ["pending", "caution"].includes(record.status)) return;
+    if (!insight.canSave(record)) return;
     if (state.saved.has(id)) { state.saved.delete(id); showToast("已从清单移除「" + record.name + "」"); }
     else { state.saved.add(id); showToast("已加入「" + record.name + "」，购买前请复核"); }
     saveSaved(); renderCards(false); renderDrawer();
